@@ -1,0 +1,2601 @@
+{
+  "experiment": "noise_robustness",
+  "noise_model": "star tracker: measured attitude = true MRP composed with a per-step random rotation (angle ~ N(0, sigma_deg), uniform axis) and/or a FIXED per-episode bias rotation; exact MRP composition; body rates left clean (gyro separate). Corruptor affects ONLY the policy's observation \u2014 the settled gate scores the TRUE simulator state (see rollout.rollout obs_corruptor).",
+  "n_faults": 50,
+  "n_seeds": 5,
+  "primary_gate": "settled_science (0.2 deg held over final dwell window)",
+  "latch_below_deg": 3.0,
+  "consistency_note": "sigma_0p0_deg must equal the no-corruptor taxonomy numbers",
+  "by_arm": {
+    "sigma_0p0_deg": {
+      "gain": {
+        "rma_student_latched": {
+          "label": "sigma_0p0_deg::gain::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.952,
+            "k": 238,
+            "n": 250,
+            "wilson95": [
+              0.918,
+              0.9723
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.98,
+            "k": 245,
+            "n": 250,
+            "wilson95": [
+              0.954,
+              0.9914
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.25,
+            "iqr": [
+              123.5,
+              148.0
+            ],
+            "n": 238
+          },
+          "transient_min_deg": {
+            "median": 0.0153,
+            "iqr": [
+              0.0094,
+              0.0282
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0191,
+            "iqr": [
+              0.0117,
+              0.0357
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p0_deg::gain::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.58,
+            "k": 145,
+            "n": 250,
+            "wilson95": [
+              0.5181,
+              0.6395
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.696,
+            "k": 174,
+            "n": 250,
+            "wilson95": [
+              0.6364,
+              0.7497
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.644,
+            "k": 161,
+            "n": 250,
+            "wilson95": [
+              0.5829,
+              0.7008
+            ]
+          },
+          "settle_time_s": {
+            "median": 149.5,
+            "iqr": [
+              136.5,
+              161.0
+            ],
+            "n": 145
+          },
+          "transient_min_deg": {
+            "median": 0.056,
+            "iqr": [
+              0.0215,
+              2.1485
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0769,
+            "iqr": [
+              0.0284,
+              12.1683
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p0_deg::gain::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.548,
+            "k": 137,
+            "n": 250,
+            "wilson95": [
+              0.486,
+              0.6085
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.816,
+            "k": 204,
+            "n": 250,
+            "wilson95": [
+              0.7633,
+              0.8591
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.0,
+            "iqr": [
+              127.0,
+              162.0
+            ],
+            "n": 137
+          },
+          "transient_min_deg": {
+            "median": 0.0307,
+            "iqr": [
+              0.0099,
+              0.4469
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0672,
+            "iqr": [
+              0.0148,
+              2.4661
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p0_deg::gain::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0055,
+            "iqr": [
+              0.0047,
+              0.0084
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0066,
+            "iqr": [
+              0.0058,
+              0.0104
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      },
+      "sign": {
+        "rma_student_latched": {
+          "label": "sigma_0p0_deg::sign::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settle_time_s": {
+            "median": 128.0,
+            "iqr": [
+              115.75,
+              142.125
+            ],
+            "n": 244
+          },
+          "transient_min_deg": {
+            "median": 0.0133,
+            "iqr": [
+              0.0045,
+              0.0219
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0162,
+            "iqr": [
+              0.0056,
+              0.0265
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p0_deg::sign::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.632,
+            "k": 158,
+            "n": 250,
+            "wilson95": [
+              0.5706,
+              0.6894
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.76,
+            "k": 190,
+            "n": 250,
+            "wilson95": [
+              0.7034,
+              0.8088
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.656,
+            "k": 164,
+            "n": 250,
+            "wilson95": [
+              0.5952,
+              0.7121
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.0,
+            "iqr": [
+              127.0,
+              147.0
+            ],
+            "n": 158
+          },
+          "transient_min_deg": {
+            "median": 0.0359,
+            "iqr": [
+              0.0159,
+              0.6306
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0427,
+            "iqr": [
+              0.018,
+              0.7996
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p0_deg::sign::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 144.0,
+            "iqr": [
+              128.25,
+              160.375
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.011,
+            "iqr": [
+              0.0056,
+              0.0151
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.015,
+            "iqr": [
+              0.0125,
+              0.0241
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p0_deg::sign::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0055,
+            "iqr": [
+              0.0047,
+              0.0084
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0066,
+            "iqr": [
+              0.0058,
+              0.0104
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      }
+    },
+    "sigma_0p001_deg": {
+      "gain": {
+        "rma_student_latched": {
+          "label": "sigma_0p001_deg::gain::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.956,
+            "k": 239,
+            "n": 250,
+            "wilson95": [
+              0.9229,
+              0.9753
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.98,
+            "k": 245,
+            "n": 250,
+            "wilson95": [
+              0.954,
+              0.9914
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.5,
+            "iqr": [
+              123.5,
+              148.0
+            ],
+            "n": 239
+          },
+          "transient_min_deg": {
+            "median": 0.0153,
+            "iqr": [
+              0.0094,
+              0.0283
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0191,
+            "iqr": [
+              0.0118,
+              0.0357
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p001_deg::gain::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.584,
+            "k": 146,
+            "n": 250,
+            "wilson95": [
+              0.5221,
+              0.6434
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.704,
+            "k": 176,
+            "n": 250,
+            "wilson95": [
+              0.6447,
+              0.7572
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.64,
+            "k": 160,
+            "n": 250,
+            "wilson95": [
+              0.5788,
+              0.697
+            ]
+          },
+          "settle_time_s": {
+            "median": 149.5,
+            "iqr": [
+              136.625,
+              161.5
+            ],
+            "n": 146
+          },
+          "transient_min_deg": {
+            "median": 0.057,
+            "iqr": [
+              0.0215,
+              2.1362
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0788,
+            "iqr": [
+              0.0284,
+              13.1096
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p001_deg::gain::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.548,
+            "k": 137,
+            "n": 250,
+            "wilson95": [
+              0.486,
+              0.6085
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.816,
+            "k": 204,
+            "n": 250,
+            "wilson95": [
+              0.7633,
+              0.8591
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.0,
+            "iqr": [
+              127.0,
+              162.0
+            ],
+            "n": 137
+          },
+          "transient_min_deg": {
+            "median": 0.0307,
+            "iqr": [
+              0.0099,
+              0.4469
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0672,
+            "iqr": [
+              0.0149,
+              2.4661
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p001_deg::gain::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0055,
+            "iqr": [
+              0.0048,
+              0.0085
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0067,
+            "iqr": [
+              0.0058,
+              0.0105
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      },
+      "sign": {
+        "rma_student_latched": {
+          "label": "sigma_0p001_deg::sign::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settle_time_s": {
+            "median": 128.0,
+            "iqr": [
+              115.75,
+              142.125
+            ],
+            "n": 244
+          },
+          "transient_min_deg": {
+            "median": 0.0132,
+            "iqr": [
+              0.0045,
+              0.0219
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0161,
+            "iqr": [
+              0.0056,
+              0.0265
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p001_deg::sign::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.64,
+            "k": 160,
+            "n": 250,
+            "wilson95": [
+              0.5788,
+              0.697
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.756,
+            "k": 189,
+            "n": 250,
+            "wilson95": [
+              0.6991,
+              0.8051
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.25,
+            "iqr": [
+              126.875,
+              147.625
+            ],
+            "n": 160
+          },
+          "transient_min_deg": {
+            "median": 0.035,
+            "iqr": [
+              0.0159,
+              0.6082
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.042,
+            "iqr": [
+              0.018,
+              0.773
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p001_deg::sign::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 144.0,
+            "iqr": [
+              128.25,
+              160.375
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0111,
+            "iqr": [
+              0.0055,
+              0.0151
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.015,
+            "iqr": [
+              0.0126,
+              0.0241
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p001_deg::sign::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0054,
+            "iqr": [
+              0.0047,
+              0.0085
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0066,
+            "iqr": [
+              0.0057,
+              0.0105
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      }
+    },
+    "sigma_0p01_deg": {
+      "gain": {
+        "rma_student_latched": {
+          "label": "sigma_0p01_deg::gain::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.956,
+            "k": 239,
+            "n": 250,
+            "wilson95": [
+              0.9229,
+              0.9753
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.98,
+            "k": 245,
+            "n": 250,
+            "wilson95": [
+              0.954,
+              0.9914
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.5,
+            "iqr": [
+              123.5,
+              148.0
+            ],
+            "n": 239
+          },
+          "transient_min_deg": {
+            "median": 0.0155,
+            "iqr": [
+              0.0095,
+              0.0286
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0192,
+            "iqr": [
+              0.0118,
+              0.0365
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p01_deg::gain::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.58,
+            "k": 145,
+            "n": 250,
+            "wilson95": [
+              0.5181,
+              0.6395
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.7,
+            "k": 175,
+            "n": 250,
+            "wilson95": [
+              0.6405,
+              0.7534
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.644,
+            "k": 161,
+            "n": 250,
+            "wilson95": [
+              0.5829,
+              0.7008
+            ]
+          },
+          "settle_time_s": {
+            "median": 149.5,
+            "iqr": [
+              135.5,
+              161.0
+            ],
+            "n": 145
+          },
+          "transient_min_deg": {
+            "median": 0.0606,
+            "iqr": [
+              0.0215,
+              2.1362
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.081,
+            "iqr": [
+              0.0271,
+              10.0498
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p01_deg::gain::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.548,
+            "k": 137,
+            "n": 250,
+            "wilson95": [
+              0.486,
+              0.6085
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.816,
+            "k": 204,
+            "n": 250,
+            "wilson95": [
+              0.7633,
+              0.8591
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.0,
+            "iqr": [
+              127.0,
+              162.0
+            ],
+            "n": 137
+          },
+          "transient_min_deg": {
+            "median": 0.0311,
+            "iqr": [
+              0.0102,
+              0.4461
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0672,
+            "iqr": [
+              0.0151,
+              2.4658
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p01_deg::gain::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0058,
+            "iqr": [
+              0.0048,
+              0.009
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0069,
+            "iqr": [
+              0.0058,
+              0.0109
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      },
+      "sign": {
+        "rma_student_latched": {
+          "label": "sigma_0p01_deg::sign::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.96,
+            "k": 240,
+            "n": 250,
+            "wilson95": [
+              0.9279,
+              0.9781
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.972,
+            "k": 243,
+            "n": 250,
+            "wilson95": [
+              0.9433,
+              0.9864
+            ]
+          },
+          "settle_time_s": {
+            "median": 128.0,
+            "iqr": [
+              115.5,
+              141.25
+            ],
+            "n": 240
+          },
+          "transient_min_deg": {
+            "median": 0.0134,
+            "iqr": [
+              0.0047,
+              0.0235
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0161,
+            "iqr": [
+              0.006,
+              0.0282
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p01_deg::sign::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.648,
+            "k": 162,
+            "n": 250,
+            "wilson95": [
+              0.587,
+              0.7046
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.764,
+            "k": 191,
+            "n": 250,
+            "wilson95": [
+              0.7076,
+              0.8124
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.668,
+            "k": 167,
+            "n": 250,
+            "wilson95": [
+              0.6075,
+              0.7234
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.0,
+            "iqr": [
+              127.0,
+              148.375
+            ],
+            "n": 162
+          },
+          "transient_min_deg": {
+            "median": 0.035,
+            "iqr": [
+              0.0158,
+              0.6469
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0419,
+            "iqr": [
+              0.018,
+              0.8455
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p01_deg::sign::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 144.0,
+            "iqr": [
+              128.25,
+              160.375
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0107,
+            "iqr": [
+              0.0055,
+              0.0153
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0151,
+            "iqr": [
+              0.0126,
+              0.0241
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p01_deg::sign::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              109.0,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0054,
+            "iqr": [
+              0.0046,
+              0.0089
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0066,
+            "iqr": [
+              0.0057,
+              0.0108
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      }
+    },
+    "sigma_0p05_deg": {
+      "gain": {
+        "rma_student_latched": {
+          "label": "sigma_0p05_deg::gain::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.956,
+            "k": 239,
+            "n": 250,
+            "wilson95": [
+              0.9229,
+              0.9753
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.5,
+            "iqr": [
+              123.5,
+              147.75
+            ],
+            "n": 239
+          },
+          "transient_min_deg": {
+            "median": 0.0169,
+            "iqr": [
+              0.01,
+              0.0284
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0208,
+            "iqr": [
+              0.0127,
+              0.0365
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p05_deg::gain::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.576,
+            "k": 144,
+            "n": 250,
+            "wilson95": [
+              0.514,
+              0.6357
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.704,
+            "k": 176,
+            "n": 250,
+            "wilson95": [
+              0.6447,
+              0.7572
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.644,
+            "k": 161,
+            "n": 250,
+            "wilson95": [
+              0.5829,
+              0.7008
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.75,
+            "iqr": [
+              135.875,
+              160.625
+            ],
+            "n": 144
+          },
+          "transient_min_deg": {
+            "median": 0.0566,
+            "iqr": [
+              0.0217,
+              2.1237
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.09,
+            "iqr": [
+              0.0301,
+              12.5619
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p05_deg::gain::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.548,
+            "k": 137,
+            "n": 250,
+            "wilson95": [
+              0.486,
+              0.6085
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.816,
+            "k": 204,
+            "n": 250,
+            "wilson95": [
+              0.7633,
+              0.8591
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.0,
+            "iqr": [
+              127.0,
+              162.5
+            ],
+            "n": 137
+          },
+          "transient_min_deg": {
+            "median": 0.0318,
+            "iqr": [
+              0.0115,
+              0.4488
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0692,
+            "iqr": [
+              0.0158,
+              2.4629
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p05_deg::gain::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 112.0,
+            "iqr": [
+              108.5,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0083,
+            "iqr": [
+              0.0057,
+              0.0119
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0094,
+            "iqr": [
+              0.0068,
+              0.0138
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      },
+      "sign": {
+        "rma_student_latched": {
+          "label": "sigma_0p05_deg::sign::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.976,
+            "k": 244,
+            "n": 250,
+            "wilson95": [
+              0.9486,
+              0.989
+            ]
+          },
+          "settle_time_s": {
+            "median": 128.0,
+            "iqr": [
+              116.0,
+              143.0
+            ],
+            "n": 244
+          },
+          "transient_min_deg": {
+            "median": 0.0146,
+            "iqr": [
+              0.0061,
+              0.0248
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0169,
+            "iqr": [
+              0.0073,
+              0.0292
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "sigma_0p05_deg::sign::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.756,
+            "k": 189,
+            "n": 250,
+            "wilson95": [
+              0.6991,
+              0.8051
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.684,
+            "k": 171,
+            "n": 250,
+            "wilson95": [
+              0.624,
+              0.7385
+            ]
+          },
+          "settle_time_s": {
+            "median": 134.5,
+            "iqr": [
+              127.0,
+              151.0
+            ],
+            "n": 166
+          },
+          "transient_min_deg": {
+            "median": 0.0335,
+            "iqr": [
+              0.0169,
+              0.6425
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0409,
+            "iqr": [
+              0.0194,
+              1.024
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "sigma_0p05_deg::sign::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 143.75,
+            "iqr": [
+              128.625,
+              160.375
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0117,
+            "iqr": [
+              0.0071,
+              0.0177
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0171,
+            "iqr": [
+              0.0128,
+              0.026
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "sigma_0p05_deg::sign::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 111.5,
+            "iqr": [
+              108.5,
+              126.0
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.008,
+            "iqr": [
+              0.0058,
+              0.0114
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0092,
+            "iqr": [
+              0.0068,
+              0.0134
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      }
+    },
+    "bias_0p1_deg": {
+      "gain": {
+        "rma_student_latched": {
+          "label": "bias_0p1_deg::gain::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.94,
+            "k": 235,
+            "n": 250,
+            "wilson95": [
+              0.9034,
+              0.9633
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.96,
+            "k": 240,
+            "n": 250,
+            "wilson95": [
+              0.9279,
+              0.9781
+            ]
+          },
+          "settle_time_s": {
+            "median": 137.5,
+            "iqr": [
+              123.75,
+              149.75
+            ],
+            "n": 235
+          },
+          "transient_min_deg": {
+            "median": 0.0997,
+            "iqr": [
+              0.083,
+              0.1085
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1011,
+            "iqr": [
+              0.094,
+              0.1121
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "bias_0p1_deg::gain::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.58,
+            "k": 145,
+            "n": 250,
+            "wilson95": [
+              0.5181,
+              0.6395
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.712,
+            "k": 178,
+            "n": 250,
+            "wilson95": [
+              0.653,
+              0.7646
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.632,
+            "k": 158,
+            "n": 250,
+            "wilson95": [
+              0.5706,
+              0.6894
+            ]
+          },
+          "settle_time_s": {
+            "median": 150.0,
+            "iqr": [
+              139.0,
+              168.0
+            ],
+            "n": 145
+          },
+          "transient_min_deg": {
+            "median": 0.1145,
+            "iqr": [
+              0.0917,
+              2.1499
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1335,
+            "iqr": [
+              0.0996,
+              10.7548
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "bias_0p1_deg::gain::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.532,
+            "k": 133,
+            "n": 250,
+            "wilson95": [
+              0.4701,
+              0.5929
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.82,
+            "k": 205,
+            "n": 250,
+            "wilson95": [
+              0.7676,
+              0.8627
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.656,
+            "k": 164,
+            "n": 250,
+            "wilson95": [
+              0.5952,
+              0.7121
+            ]
+          },
+          "settle_time_s": {
+            "median": 148.0,
+            "iqr": [
+              131.0,
+              164.5
+            ],
+            "n": 133
+          },
+          "transient_min_deg": {
+            "median": 0.1052,
+            "iqr": [
+              0.0907,
+              0.4627
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1353,
+            "iqr": [
+              0.1005,
+              2.4302
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "bias_0p1_deg::gain::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 119.5,
+            "iqr": [
+              109.5,
+              134.875
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0996,
+            "iqr": [
+              0.0818,
+              0.1034
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.0998,
+            "iqr": [
+              0.0962,
+              0.1042
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      },
+      "sign": {
+        "rma_student_latched": {
+          "label": "bias_0p1_deg::sign::rma_student_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.964,
+            "k": 241,
+            "n": 250,
+            "wilson95": [
+              0.933,
+              0.9809
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.968,
+            "k": 242,
+            "n": 250,
+            "wilson95": [
+              0.9381,
+              0.9837
+            ]
+          },
+          "settle_time_s": {
+            "median": 132.5,
+            "iqr": [
+              116.5,
+              143.5
+            ],
+            "n": 241
+          },
+          "transient_min_deg": {
+            "median": 0.1001,
+            "iqr": [
+              0.0848,
+              0.1066
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1004,
+            "iqr": [
+              0.0961,
+              0.1082
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "rma_student_v2_latched": {
+          "label": "bias_0p1_deg::sign::rma_student_v2_latched",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 0.652,
+            "k": 163,
+            "n": 250,
+            "wilson95": [
+              0.5911,
+              0.7083
+            ]
+          },
+          "settled_operational": {
+            "rate": 0.756,
+            "k": 189,
+            "n": 250,
+            "wilson95": [
+              0.6991,
+              0.8051
+            ]
+          },
+          "transient_min_science": {
+            "rate": 0.664,
+            "k": 166,
+            "n": 250,
+            "wilson95": [
+              0.6034,
+              0.7197
+            ]
+          },
+          "settle_time_s": {
+            "median": 140.0,
+            "iqr": [
+              127.25,
+              150.25
+            ],
+            "n": 163
+          },
+          "transient_min_deg": {
+            "median": 0.1104,
+            "iqr": [
+              0.0965,
+              0.5296
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.113,
+            "iqr": [
+              0.0984,
+              0.7979
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "classical_adaptive": {
+          "label": "bias_0p1_deg::sign::classical_adaptive",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 147.5,
+            "iqr": [
+              134.5,
+              163.5
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.0963,
+            "iqr": [
+              0.0807,
+              0.1048
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1021,
+            "iqr": [
+              0.0949,
+              0.1104
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        },
+        "teacher_privileged": {
+          "label": "bias_0p1_deg::sign::teacher_privileged",
+          "n_trials": 250,
+          "n_faults": 50,
+          "n_seeds": 5,
+          "errors": 0,
+          "settled_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settled_operational": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "transient_min_science": {
+            "rate": 1.0,
+            "k": 250,
+            "n": 250,
+            "wilson95": [
+              0.9849,
+              1.0
+            ]
+          },
+          "settle_time_s": {
+            "median": 119.75,
+            "iqr": [
+              110.0,
+              132.875
+            ],
+            "n": 250
+          },
+          "transient_min_deg": {
+            "median": 0.1003,
+            "iqr": [
+              0.0798,
+              0.1032
+            ],
+            "n": 250
+          },
+          "final_deg": {
+            "median": 0.1005,
+            "iqr": [
+              0.0963,
+              0.104
+            ],
+            "n": 250
+          },
+          "config": {
+            "dt_s": 0.5,
+            "dwell_steps": 20,
+            "science_deg": 0.2,
+            "op_deg": 5.0
+          }
+        }
+      }
+    }
+  }
+}
